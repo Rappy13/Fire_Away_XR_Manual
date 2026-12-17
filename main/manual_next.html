@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FireAwayXR_滅火訓練設備操作手冊（更新版）</title>
+<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/ks_logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Bebas+Neue&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --bg2: #13161d;
+    --card: #1a1e28;
+    --border: #252a38;
+    --accent: #ff4d1c;
+    --accent2: #ff8c42;
+    --text: #e8ecf4;
+    --text-muted: #7a8299;
+    --text-dim: #4a5168;
+    --green: #22c55e;
+    --yellow: #f59e0b;
+    --blue: #3b82f6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans TC', sans-serif;
+    font-weight: 300;
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 64px 40px 56px;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(255,77,28,.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 900px; margin: 0 auto; position: relative; }
+  .hero-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 3px 12px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 8vw, 88px);
+    letter-spacing: .04em;
+    line-height: 1;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub {
+    font-size: 15px;
+    color: var(--text-muted);
+    letter-spacing: .06em;
+    margin-bottom: 32px;
+  }
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+  .hero-logo-placeholder {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 2px dashed var(--border);
+    border-radius: 8px;
+    padding: 10px 20px;
+    color: var(--text-dim);
+    font-size: 12px;
+    letter-spacing: .08em;
+    cursor: pointer;
+    transition: border-color .2s;
+    min-width: 140px;
+    min-height: 56px;
+    justify-content: center;
+  }
+  .hero-logo-placeholder:hover { border-color: var(--accent); color: var(--text-muted); }
+  .hero-logo-placeholder svg { opacity: .4; flex-shrink: 0; }
+  .hero-logos {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .hero-logo-img {
+    height: 56px;
+    max-width: 180px;
+    object-fit: contain;
+    border-radius: 6px;
+  }
+  .hero-company {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-dim);
+    letter-spacing: .1em;
+  }
+
+  /* ── NAV SIDEBAR ── */
+  .layout { display: flex; max-width: 1100px; margin: 0 auto; padding: 40px 24px; gap: 40px; }
+
+  .sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 24px;
+    align-self: flex-start;
+  }
+  .sidebar-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 14px;
+    padding-left: 12px;
+  }
+  .sidebar nav { display: flex; flex-direction: column; gap: 2px; }
+  .sidebar a {
+    display: block;
+    padding: 8px 12px;
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    border-left: 2px solid transparent;
+    border-radius: 0 4px 4px 0;
+    transition: all .2s;
+  }
+  .sidebar a:hover, .sidebar a.active {
+    color: var(--text);
+    border-left-color: var(--accent);
+    background: rgba(255,77,28,.07);
+  }
+  .sidebar a .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    margin-right: 6px;
+  }
+
+  /* ── CONTENT ── */
+  .content { flex: 1; min-width: 0; }
+
+  /* Section */
+  .section {
+    margin-bottom: 56px;
+    scroll-margin-top: 80px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--accent);
+    line-height: 1;
+    min-width: 32px;
+  }
+  .section-title {
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: .04em;
+    color: var(--text);
+  }
+
+  /* Sub-section */
+  .subsection { margin-bottom: 32px; }
+  .subsection-title {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: .08em;
+    color: var(--accent2);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .subsection-title::before {
+    content: '';
+    display: block;
+    width: 18px; height: 2px;
+    background: var(--accent2);
+    flex-shrink: 0;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+
+  /* Image placeholder */
+  .img-placeholder {
+    background: var(--bg2);
+    border: 2px dashed var(--border);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--text-dim);
+    font-size: 13px;
+    letter-spacing: .04em;
+    padding: 32px 20px;
+    margin: 16px 0;
+    transition: border-color .2s;
+    cursor: default;
+    min-height: 160px;
+  }
+  .img-placeholder:hover { border-color: var(--accent); }
+  .img-placeholder svg { opacity: .35; }
+  .img-placeholder .img-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: .1em;
+  }
+  .img-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 16px 0; }
+
+  /* Steps */
+  .steps { display: flex; flex-direction: column; gap: 12px; }
+  .step {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+  }
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--accent);
+    line-height: 1.2;
+    min-width: 28px;
+  }
+  .step-body { flex: 1; }
+  .step-body p { font-size: 14px; color: var(--text-muted); }
+  .step-body strong { color: var(--text); font-weight: 500; }
+
+  /* Alert / Notice */
+  .notice {
+    border-left: 3px solid var(--yellow);
+    background: rgba(245,158,11,.07);
+    border-radius: 0 6px 6px 0;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 13.5px;
+    color: var(--text-muted);
+  }
+  .notice.danger { border-left-color: var(--accent); background: rgba(255,77,28,.07); }
+  .notice.success { border-left-color: var(--green); background: rgba(34,197,94,.07); }
+  .notice .notice-title {
+    font-weight: 500;
+    color: var(--yellow);
+    font-size: 12px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .notice.danger .notice-title { color: var(--accent); }
+  .notice.success .notice-title { color: var(--green); }
+
+  /* Parts list */
+  .parts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 16px 0; }
+  .part-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+    text-align: center;
+  }
+  .part-item .part-icon { font-size: 22px; margin-bottom: 6px; }
+  .part-item .part-name { font-size: 12px; color: var(--text-muted); font-weight: 400; }
+  .part-item img { width: 100%; height: 110px; object-fit: contain; border-radius: 4px; margin-bottom: 8px; background: var(--bg); }
+  .part-item { cursor: pointer; transition: border-color .2s, transform .15s; }
+  .part-item:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+  /* Scene table collapsible */
+  .scene-table-wrap {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .scene-table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--card);
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text);
+    user-select: none;
+    transition: background .15s;
+  }
+  .scene-table-header:hover { background: var(--border); }
+  .scene-arrow {
+    font-size: 11px;
+    color: var(--accent);
+    transition: transform .25s;
+  }
+  .scene-arrow.open { transform: rotate(90deg); }
+  .scene-table-body { background: var(--bg2); }
+
+  /* Feature list */
+  .feature-list { display: flex; flex-direction: column; gap: 10px; }
+  .feature-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 16px;
+  }
+  .feature-label {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    color: var(--text);
+  }
+  .feature-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    padding-left: 2px;
+    line-height: 1.7;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.85);
+    backdrop-filter: blur(6px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+  }
+  .lightbox.active { display: flex; }
+  .lightbox-inner {
+    position: relative;
+    max-width: 88vw;
+    max-height: 88vh;
+    animation: lb-in .2s ease;
+  }
+  @keyframes lb-in {
+    from { opacity: 0; transform: scale(.92); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  .lightbox-inner img {
+    max-width: 100%;
+    max-height: 82vh;
+    object-fit: contain;
+    border-radius: 10px;
+    display: block;
+    box-shadow: 0 24px 80px rgba(0,0,0,.6);
+  }
+  .lightbox-label {
+    text-align: center;
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--text-muted);
+    letter-spacing: .06em;
+  }
+  .lightbox-close {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    width: 32px; height: 32px;
+    background: var(--accent);
+    border: none;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 16px;
+    line-height: 32px;
+    text-align: center;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .15s;
+  }
+  .lightbox-close:hover { background: var(--accent2); }
+
+  /* URL code */
+  .url-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--blue);
+    margin: 10px 0;
+    word-break: break-all;
+  }
+
+  /* Parts numbered list */
+  .parts-list {
+    list-style: none;
+    counter-reset: parts;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 16px 0 4px;
+  }
+  .parts-list li {
+    counter-increment: parts;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--text-muted);
+    padding: 10px 14px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  .parts-list li::before {
+    font-size: 20px;
+    color: var(--accent);
+    min-width: 24px;
+    line-height: 1;
+  }
+  .parts-list li:nth-child(1)::before { content: '①'; }
+  .parts-list li:nth-child(2)::before { content: '②'; }
+  .parts-list li:nth-child(3)::before { content: '③'; }
+  .parts-list li:nth-child(4)::before { content: '④'; }
+  .parts-list li:nth-child(5)::before { content: '⑤'; }
+  .parts-list li:nth-child(6)::before { content: '⑥'; }
+
+  /* Spec table */
+  .spec-table { width: 100%; border-collapse: collapse; margin: 14px 0; }
+  .spec-table td {
+    padding: 10px 14px;
+    font-size: 13.5px;
+    border-bottom: 1px solid var(--border);
+  }
+  .spec-table td:first-child {
+    color: var(--text-dim);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    width: 40%;
+  }
+  .spec-table td:last-child { color: var(--text-muted); }
+  .spec-table tr:last-child td { border-bottom: none; }
+
+  .new-badge { display:inline-block; font-size:11px; font-weight:600; color:#fff; background:var(--accent); border-radius:4px; padding:1px 6px; margin-left:8px; vertical-align:middle; letter-spacing:.05em; }
+
+  /* responsive */
+  @media (max-width: 760px) {
+    .layout { flex-direction: column; padding: 24px 16px; }
+    .sidebar { width: 100%; position: static; }
+    .hero { padding: 40px 20px 36px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div class="hero-logos">
+        <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/ks_logo.png" alt="金宏安全顧問有限公司" class="hero-logo-img">
+        <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/spro_logo.png" alt="SPRO" class="hero-logo-img">
+      </div>
+      <div class="hero-tag">操作手冊 · V2026.12</div>
+    </div>
+    <h1>FIRE AWAY XR<br><span>滅火</span>訓練設備</h1>
+    <div class="hero-sub">系統操作手冊 · System Operation Manual</div>
+    <div class="hero-company">金宏安全顧問有限公司 / 金宏永續安全有限公司</div>
+  </div>
+</div>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-title">目錄</div>
+    <nav>
+      <a href="#env"><span class="num">01</span>操作環境</a>
+      <a href="#device"><span class="num">02</span>設備介紹</a>
+      <a href="#vr"><span class="num">  </span>虛擬設備</a>
+      <a href="#extinguisher"><span class="num">  </span>滅火訓練設備</a>
+      <a href="#clean"><span class="num">  </span>清潔與注意事項</a>
+      <a href="#ops"><span class="num">03</span>系統操作</a>
+      <a href="#boundary"><span class="num">  </span>劃定邊界</a>
+      <a href="#calibrate"><span class="num">  </span>校準畫面</a>
+      <a href="#floor"><span class="num">  </span>地面校正</a>
+      <a href="#trigger"><span class="num">  </span>點擊與選擇</a>
+      <a href="#wifi"><span class="num">  </span>網路連線</a>
+      <a href="#cast"><span class="num">  </span>畫面投放</a>
+      <a href="#app"><span class="num">  </span>使用訓練程式</a>
+      <a href="#dev-mode"><span class="num">  </span>開發人員模式</a>
+      <a href="#program"><span class="num">04</span>程式操作</a>
+      <a href="#features"><span class="num">  </span>功能介紹</a>
+      <a href="#ez-mode"><span class="num">  </span>簡易模式流程</a>
+      <a href="#full-mode"><span class="num">  </span>完整模式流程</a>
+      <a href="#stats-mode"><span class="num">  </span>統計模式</a>
+      <a href="#charts-replay"><span class="num">  </span>折線圖與重播</a>
+      <a href="#pin-sensor"><span class="num">  </span>插銷感應器</a>
+      <a href="#language"><span class="num">  </span>語言設定</a>
+      <a href="#help-guide"><span class="num">  </span>操作說明頁</a>
+      <a href="#troubleshoot"><span class="num">05</span>疑難排解</a>
+      <a href="#no-cast"><span class="num">  </span>無法投影</a>
+      <a href="#controller-lost"><span class="num">  </span>操控桿消失/定位錯誤</a>
+      <a href="#server-loading"><span class="num">  </span>卡在伺服器啟動中</a>
+      <a href="#angle-error"><span class="num">  </span>滅火器噴嘴角度異常</a>
+      <a href="#no-unknown-source"><span class="num">  </span>找不到不明來源選項</a>
+      <a href="#floor-wrong"><span class="num">  </span>地面高度不對</a>
+      <a href="#pin-trouble"><span class="num">  </span>插銷感應器連不上</a>
+      <a href="#update"><span class="num">06</span>軟體更新</a>
+    </nav>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <!-- ── SECTION 1 操作環境 ── -->
+    <section class="section" id="env">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <div class="section-title">操作環境</div>
+      </div>
+
+      <div class="notice">
+        <div class="notice-title">⚠ 使用前確認</div>
+        使用前請確認以下環境條件均已具備，避免訓練中途中斷。
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <p>須在有<strong>穩定 Wi-Fi</strong> 的環境下操作。</p>
+            <p>不建議使用 iTaiwan 等公共熱點。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <p>須備妥可以開啟以下網頁的通訊設備：</p>
+            <div class="url-box">https://www.oculus.com/casting/</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <p>須備妥可以<strong>登入 META 帳號</strong>的通訊設備。</p>
+            <p>務必保留申請當時的帳號及密碼。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <p>清空活動區域，戴上頭戴式裝置前，確保不會接觸物件，並在活動區域周圍留有<strong>緩衝空間</strong>。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECTION 2 設備介紹 ── -->
+    <section class="section" id="device">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <div class="section-title">設備介紹</div>
+      </div>
+
+      <!-- 虛擬設備 -->
+      <div class="subsection" id="vr">
+        <div class="subsection-title">虛擬設備（Oculus Quest 3S）</div>
+        <div class="card">
+          <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/meta-quest-3s.png" alt="Oculus Quest 3S 全圖" style="width:100%;border-radius:8px;margin:16px 0;">
+          <div class="parts-grid">
+            <div class="part-item" data-img="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/q3_controller.png" data-label="操控桿">
+              <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/q3_controller.png" alt="操控桿">
+              <div class="part-name">操控桿</div>
+            </div>
+            <div class="part-item" data-img="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/q3s_headset.png" data-label="頭戴裝置">
+              <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/q3s_headset.png" alt="頭戴裝置">
+              <div class="part-name">頭戴裝置</div>
+            </div>
+            <div class="part-item" data-img="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/q3_extend_bettery.png" data-label="頭戴式電池">
+              <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/q3_extend_bettery.png" alt="頭戴式電池">
+              <div class="part-name">頭戴式電池</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 滅火訓練設備 -->
+      <div class="subsection" id="extinguisher">
+        <div class="subsection-title">滅火訓練設備</div>
+        <div class="card">
+          <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/vr_fire_extinguisher_controller.png" alt="滅火訓練設備組合圖" style="width:100%;border-radius:8px;margin:16px 0;">
+          <ol class="parts-list">
+            <li>滅火器底座</li>
+            <li>滅火器空瓶</li>
+            <li>前端操控桿 <span style="color:var(--text-dim);font-size:12px;">（皮管端）</span></li>
+            <li>啟動壓桿片</li>
+            <li>組裝支架</li>
+            <li>後端操控桿 <span style="color:var(--text-dim);font-size:12px;">（把手端）</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- 清潔與注意事項 -->
+      <div class="subsection" id="clean">
+        <div class="subsection-title">清潔 Meta Quest 頭戴式裝置和控制器</div>
+
+        <div class="notice danger">
+          <div class="notice-title">🚫 禁止事項</div>
+          VR 頭盔<strong>不能直射陽光</strong>——即使短時間陽光直射，也可能通過鏡片聚焦光線，對相機面板、鏡片和內部螢幕造成<strong>永久性損壞</strong>。請勿將裝置放在陽光直射的地方。
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body"><p>每次使用後，以<strong>乾燥的超細纖維拭鏡布</strong>清潔。請勿使用化學清潔劑。</p></div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body"><p>若需進一步清潔，可稍微弄濕拭鏡布邊角擦除表面屑。<strong>請避免裝置受潮。</strong></p></div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-body"><p>清潔頭戴式裝置鏡頭：從<strong>鏡頭中央</strong>開始，以畫圓方式輕輕向外擦拭。</p></div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-body"><p>清潔臉部靠墊、彈性頭帶、頭墊和矽膠護罩：使用超細纖維拭鏡布擦拭表面碎屑。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECTION 3 系統操作 ── -->
+    <section class="section" id="ops">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <div class="section-title">系統操作</div>
+      </div>
+
+      <!-- 劃定邊界 -->
+      <div class="subsection" id="boundary">
+        <div class="subsection-title">劃定指定邊界（滅火所需範圍）</div>
+
+        <div class="notice success">
+          <div class="notice-title">📐 操作範圍規格</div>
+          需要 <strong>3 公尺 × 7 公尺</strong> 的操作範圍，長邊 7 公尺為滅火行進方向。
+        </div>
+
+        <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/require_space.png" alt="操作範圍示意圖" style="width:100%;border-radius:8px;margin:16px 0;">
+      </div>
+
+      <!-- 如何校準畫面 -->
+      <div class="subsection" id="calibrate">
+        <div class="subsection-title">如何校準畫面</div>
+        <div class="card">
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:12px;">
+            面向要置中的方向並<strong>長按</strong>右手搖桿（後端操控桿）上的 <strong>Meta 按鈕</strong>約 2 秒即可校正位置。
+          </p>
+          <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/meta_button.png" alt="Meta 按鈕" style="width:100%;border-radius:8px;">
+        </div>
+      </div>
+
+      <!-- 地面校正 -->
+      <div class="subsection" id="floor">
+        <div class="subsection-title">地面校正（調整地面高度）<span class="new-badge">新功能</span></div>
+        <div class="card">
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.9;">
+            若畫面中的地面比實際高或低，請把<strong>前端操控桿</strong>平放在地上，按住它的<strong>側邊握鍵</strong><img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/grip_btn.png" alt="側邊握鍵" style="height:1.4em;vertical-align:middle;margin:0 4px;">約 <strong>2 秒</strong>，程式會以操控桿的位置重新設定地面高度。設定會自動保存，下次開啟仍有效。任何畫面都可以進行。
+          </p>
+        </div>
+      </div>
+
+      <!-- 如何進行點擊或選擇 -->
+      <div class="subsection" id="trigger">
+        <div class="subsection-title">如何進行點擊或選擇</div>
+        <div class="card">
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.9;">
+            將控制器前端的光束對準按鈕後，按下左手（或右手）食指處的 <strong>Trigger 按鍵</strong>後即可選擇該選項。
+          </p>
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-top:8px;">
+            在滅火訓練程式中，主畫面、場景選單及滅火器選擇的按鈕，也可以用<strong>前端操控桿的光束對準 2 秒</strong>來選擇。
+          </p>
+          <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/trigger_button.png" alt="Trigger 按鍵示意圖" style="width:100%;border-radius:8px;margin:16px 0 4px;">
+        </div>
+      </div>
+
+      <!-- 網路連線 -->
+      <div class="subsection" id="wifi">
+        <div class="subsection-title">網路連線</div>
+
+        <div class="notice">
+          <div class="notice-title">📡 重要提醒</div>
+          電腦及 Oculus 必須連上<strong>相同的無線網路</strong>，才能順利進行畫面投放。
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <p>請選擇<strong>無線網路訊號良好</strong>的環境進行操作。</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <p>按一下右手搖桿（後端操控桿）上的 <strong>Meta 按鈕</strong>開啟導覽小幫手。</p>
+              <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/meta_button.png" alt="Meta 按鈕" style="width:100%;border-radius:8px;margin:10px 0;">
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <p>點選下方的 <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/shortcut_btn.png" alt="控制捷徑按鈕" style="height:1.2em;vertical-align:middle;margin:0 4px;"> 控制捷徑。</p>
+              <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/q3_general-setting.png" alt="控制捷徑" style="width:100%;border-radius:8px;margin:10px 0;">
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <p>點選 <strong>Wi-Fi</strong>。</p>
+              <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/q3_wifi_button.png" alt="Wi-Fi 選單" style="width:100%;border-radius:8px;margin:10px 0;">
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">5</div>
+            <div class="step-body"><p>選擇要連線的<strong>無線網路名稱</strong>，進行連線。</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 畫面投放 -->
+      <div class="subsection" id="cast">
+        <div class="subsection-title">畫面投放</div>
+
+        <div class="notice danger">
+          <div class="notice-title">🔑 帳號提醒</div>
+          電腦及 Oculus 須登入<strong>相同的臉書帳號或 Email</strong>。務必保留申請當時的 Email 帳號及密碼。
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <p>將電腦連上以下網址：</p>
+              <div class="url-box">https://www.oculus.com/casting/</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <p>確認電腦及 Oculus 登入<strong>相同帳號</strong>。</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <p>按一下右手搖桿（後端操控桿）上的 <strong>Meta 按鈕</strong>開啟導覽小幫手。</p>
+              <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/meta_button.png" alt="Meta 按鈕" style="width:100%;border-radius:8px;margin:10px 0;">
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <p>點選下方的 <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/shortcut_btn.png" alt="控制捷徑按鈕" style="height:1.2em;vertical-align:middle;margin:0 4px;"> 控制捷徑。</p>
+              <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/q3_general-setting.png" alt="控制捷徑" style="width:100%;border-radius:8px;margin:10px 0;">
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">5</div>
+            <div class="step-body">
+              <p>點選「<strong>投放</strong>」。</p>
+              <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/q3_general-setting_photo.png" alt="投放" style="width:100%;border-radius:8px;margin:10px 0;">
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">6</div>
+            <div class="step-body">
+              <p>選擇投放至「<strong>網頁</strong>」。</p>
+              <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/q3_casting_button_web.png" alt="選擇網頁" style="width:100%;border-radius:8px;margin:10px 0;">
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">7</div>
+            <div class="step-body">
+              <p>當網頁中出現<strong>設備中的畫面</strong>即完成畫面投放。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 使用訓練程式 -->
+      <div class="subsection" id="app">
+        <div class="subsection-title">使用滅火訓練程式（Fire Away XR）</div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <p>按一下右手搖桿（後端操控桿）上的 <strong>Meta 按鈕</strong>開啟導覽小幫手。</p>
+              <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/meta_button.png" alt="Meta 按鈕" style="width:100%;border-radius:8px;margin:10px 0;">
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <p>點選下方功能表的「<strong>資料庫</strong>」。</p>
+              <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/q3_library-btn.png" alt="資料庫按鈕" style="width:100%;border-radius:8px;margin:10px 0;">
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <p>叫出「應用程式資料庫」後，點開左方的①「<strong>功能表</strong>」後選擇②「<strong>不明來源</strong>」。</p>
+              <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/q3_library.png" alt="應用程式資料庫" style="width:100%;border-radius:8px;margin:10px 0;">
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <p>點選 <strong>Fire Away XR</strong> 啟動訓練程式。</p>
+              <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/q3_library_openapp.png" alt="Fire Away XR 啟動" style="width:100%;border-radius:8px;margin:10px 0;">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 開啟開發人員模式 -->
+      <div class="subsection" id="dev-mode">
+        <div class="subsection-title">開啟開發人員模式</div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <p>確保設備保持<strong>開機狀態</strong>，並已透過<strong>藍牙</strong>與手機的 <strong>Meta Horizon App</strong> 連線配對。</p>
+              <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
+                <div style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:10px 14px;">
+                  <div style="font-size:11px;color:var(--text-dim);margin-bottom:4px;letter-spacing:.08em;">ANDROID</div>
+                  <a href="https://play.google.com/store/apps/details?id=com.oculus.twilight&hl=zh_TW" target="_blank" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--blue);text-decoration:none;word-break:break-all;">https://play.google.com/store/apps/details?id=com.oculus.twilight&hl=zh_TW</a>
+                </div>
+                <div style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:10px 14px;">
+                  <div style="font-size:11px;color:var(--text-dim);margin-bottom:4px;letter-spacing:.08em;">IOS</div>
+                  <a href="https://apps.apple.com/tw/app/meta-horizon/id1366478176" target="_blank" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--blue);text-decoration:none;word-break:break-all;">https://apps.apple.com/tw/app/meta-horizon/id1366478176</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <p>開啟手機 App，點擊左上「<strong>功能表</strong>」中的「<strong>裝置</strong>」。</p>
+              <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/horizon_1.png" alt="Meta Horizon App 功能表裝置" style="width:100%;border-radius:8px;margin-top:10px;">
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <p>選取裝置，並等待連線狀態顯示「<strong>已連線</strong>」。</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <p>向下滾動選單並點擊「<strong>頭戴式裝置設定</strong>」。</p>
+              <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/horizon_2.png" alt="頭戴式裝置設定畫面" style="width:100%;border-radius:8px;margin-top:10px;">
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">5</div>
+            <div class="step-body">
+              <p>點選「<strong>開發者模式</strong>」並將開關切換至「<strong>開啟</strong>」。</p>
+              <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/horizon_3.png" alt="開發者模式開關畫面" style="width:100%;border-radius:8px;margin-top:10px;">
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section><!-- /section 3 -->
+
+    <!-- ── SECTION 4 滅火訓練程式操作 ── -->
+    <section class="section" id="program">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <div class="section-title">滅火訓練程式操作</div>
+      </div>
+
+      <div class="notice danger">
+        <div class="notice-title">⚠ 使用前注意</div>
+        部分室內場景可能會無法看到周圍穿透模式的景色，請務必在<strong>開闊空間</strong>及<strong>有他人陪同</strong>下使用。
+      </div>
+
+      <div class="subsection" id="features">
+        <div class="subsection-title">功能介紹</div>
+        <div class="card">
+          <p style="font-weight:500;color:var(--text);margin-bottom:10px;">主畫面</p>
+          <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/main_menu_v2.png" alt="主選單畫面" style="width:100%;border-radius:8px;margin-bottom:16px;">
+          <p style="font-size:14px;color:var(--text-muted);line-height:2;margin-bottom:16px;">
+            進入程式後主選單會有<strong>完整模式</strong>、<strong>簡易模式</strong>、<strong>操作說明</strong>、<strong>語言設定</strong>、<strong>序號設定</strong>及<strong>版本切換</strong>，可用搖桿上顯示的按鈕去操作各選項，也可以用前端操控桿的光束對準按鈕 2 秒選擇。畫面最下方的提示列會列出畫面上看不到的操作（操作說明、地面校正）。
+          </p>
+          <div class="feature-list">
+            <div class="feature-item">
+              <div class="feature-label">
+                <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/x_btn.png" alt="X按鈕" style="height:1.4em;vertical-align:middle;margin-right:6px;">
+                <strong>簡易模式</strong>
+              </div>
+              <div class="feature-desc">場景只有單層油盤及電線火災，固定使用乾粉滅火器的簡易操作模式。</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-label">
+                <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/y_btn.png" alt="Y按鈕" style="height:1.4em;vertical-align:middle;margin-right:6px;">
+                <strong>完整模式</strong>
+              </div>
+              <div class="feature-desc">有完整 15 種場景選擇，在開始滅火前須自行選擇滅火器的完整操作模式。</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-label">
+                <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/function_btn.png" alt="功能按鈕" style="height:1.4em;vertical-align:middle;margin-right:6px;">
+                <strong>序號設定</strong>
+              </div>
+              <div class="feature-desc">進行序號更換使用。</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-label">
+                <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/a_btn.png" alt="A按鈕" style="height:1.4em;vertical-align:middle;margin-right:6px;">
+                <strong>版本切換</strong>
+              </div>
+              <div class="feature-desc">於 Quest 3 版本及 Quest 2 版本間切換使用。</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-label">
+                <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/b_btn.png" alt="B按鈕" style="height:1.4em;vertical-align:middle;margin:0 4px;">
+                <strong>語言設定</strong><span class="new-badge">新功能</span>
+              </div>
+              <div class="feature-desc">切換畫面語言（繁體中文／简体中文／English）。<a href="#language" style="color:var(--accent);text-decoration:none;font-size:13px;">→ 語言設定</a></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-label">
+                <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/stick_btn.png" alt="搖桿按下" style="height:1.4em;vertical-align:middle;margin:0 4px;">
+                <strong>操作說明</strong><span class="new-badge">新功能</span>
+              </div>
+              <div class="feature-desc">按下前端操控桿的搖桿（往下壓），開啟頭盔內的操作說明頁。<a href="#help-guide" style="color:var(--accent);text-decoration:none;font-size:13px;">→ 操作說明頁</a></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-label">
+                <strong>插銷感應器狀態</strong><span class="new-badge">新功能</span>
+              </div>
+              <div class="feature-desc">版本資訊下方會顯示插銷感應器的連線狀態，視野右下角也會有狀態小圖示。<a href="#pin-sensor" style="color:var(--accent);text-decoration:none;font-size:13px;">→ 插銷感應器</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection" id="ez-mode">
+        <div class="subsection-title">簡易模式操作流程</div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <p style="font-weight:500;color:var(--text);margin-bottom:10px;">簡易模式選單</p>
+              <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/ez_menu.png" alt="簡易模式選單" style="width:100%;border-radius:8px;margin-bottom:12px;">
+              <p>進入簡易模式後可選擇 2 種場景：<img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/x_btn.png" alt="x_btn.png" style="height:1.4em;vertical-align:middle;margin:0 4px;"><strong>單層油盤</strong> 及 <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/y_btn.png" alt="y_btn.png" style="height:1.4em;vertical-align:middle;margin:0 4px;"><strong>電線火災</strong>。</p>
+              <p style="margin-top:10px;">按下 <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/function_btn.png" alt="function_btn.png" style="height:1.4em;vertical-align:middle;margin:0 4px;"><strong>可返回主選單</strong>。</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <p style="font-weight:500;color:var(--text);margin-bottom:10px;">簡易模式準備畫面</p>
+              <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/ez_standby.png" alt="簡易模式準備畫面" style="width:100%;border-radius:8px;margin-bottom:12px;">
+              <p style="margin-top:10px;">可使用搖桿上顯示的按鈕去操作各選項。</p>
+              <div class="feature-list" style="margin-top:12px;">
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">①</span><strong>測驗者資料</strong></div>
+                  <div class="feature-desc">為隨機 5 碼的英數，使用前端操控桿的線對準 ID 並按下該操控桿的 <strong>Trigger 按鈕</strong>可進行編輯。</div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">②</span><strong>剩餘次數</strong></div>
+                  <div class="feature-desc">軟體序號內可使用滅火體驗的剩餘次數。</div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">③</span><img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/x_btn.png" alt="X按鈕" style="height:1.4em;vertical-align:middle;margin-right:6px;"><strong>切換有效滅火位置顯示</strong></div>
+                  <div class="feature-desc">切換是否顯示油盤的有效滅火位置。<span style="color:var(--text-dim);font-size:12px;">（單層油盤才會顯示此選項）</span></div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">④</span><img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/a_btn.png" alt="A按鈕" style="height:1.4em;vertical-align:middle;margin-right:6px;"><strong>切換撲滅油盤難度</strong></div>
+                  <div class="feature-desc">切換撲滅油盤難度。<span style="color:var(--text-dim);font-size:12px;">（單層油盤才會顯示此選項）</span></div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">⑤</span><img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/b_btn.png" alt="b_btn.png" style="height:1.4em;vertical-align:middle;margin-right:6px;"><strong>統計模式設定</strong></div>
+                  <div class="feature-desc"><a href="#stats-mode" style="color:var(--accent);text-decoration:none;font-size:13px;">→ 詳細請參閱統計模式</a></div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">⑥</span><span style="font-size:11px;color:var(--text-dim);margin-right:4px;">長按</span><img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/y_btn.png" alt="y_btn.png" style="height:1.4em;vertical-align:middle;margin-right:6px;"><strong>返回場景選單</strong></div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">⑦</span><img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/function_btn.png" alt="function_btn.png" style="height:1.4em;vertical-align:middle;margin-right:6px;"><strong>開始滅火訓練</strong></div>
+                  <div class="feature-desc"><span style="color:var(--text-dim);font-size:12px;">（簡易模式的單層油盤以外皆顯示此選項）</span></div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">⑧</span><strong>試噴開始體驗</strong></div>
+                  <div class="feature-desc">按下滅火器的握把即可開始滅火訓練。<span style="color:var(--text-dim);font-size:12px;">（簡易模式的單層油盤才會顯示此選項）</span><br><span style="font-size:12.5px;">有連接插銷感應器時，此選項會變成「<strong>拔起插銷開始體驗</strong>」，拔起插銷即開始。</span></div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">⑨</span><strong>使用滅火器</strong></div>
+                  <div class="feature-desc">簡易模式固定使用的乾粉滅火器的參數。<span style="color:var(--text-dim);font-size:12px;">（簡易模式才會顯示此資訊）</span></div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">⑩</span><strong>統計模式人數顯示</strong></div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">⑪</span><span style="font-size:11px;color:var(--text-dim);margin-right:4px;">長按 3 秒</span><img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/a_btn.png" alt="A按鈕" style="height:1.4em;vertical-align:middle;margin-right:6px;"><strong>重新配對插銷感應器</strong><span class="new-badge">新功能</span></div>
+                  <div class="feature-desc">只在有使用插銷感應器時需要。請見 <a href="#pin-sensor" style="color:var(--accent);text-decoration:none;font-size:13px;">插銷感應器</a>。</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <p style="font-weight:500;color:var(--text);margin-bottom:10px;">開始滅火訓練</p>
+              <p style="margin-bottom:12px;">操作滅火器進行滅火，滅火途中可以看到畫面會顯示一些操作資訊。</p>
+              <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/game_info.png" alt="開始滅火訓練畫面" style="width:100%;border-radius:8px;margin-bottom:12px;">
+              <div class="feature-list" style="margin-top:12px;">
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">①</span><strong>距離</strong></div>
+                  <div class="feature-desc">操作者跟火源的距離。</div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">②</span><strong>角度</strong></div>
+                  <div class="feature-desc">操作者握持滅火器噴嘴的角度。</div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">③</span><strong>時間</strong></div>
+                  <div class="feature-desc">開始滅火訓練後經過的時間。</div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">④</span><strong>剩餘劑量</strong></div>
+                  <div class="feature-desc">滅火器剩餘的劑量。</div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">⑤</span><strong>提示文字</strong></div>
+                  <div class="feature-desc">提示操作者現在需要進行的操作。</div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">⑥</span><strong>難度表示</strong></div>
+                  <div class="feature-desc"><span style="color:var(--text-dim);font-size:12px;">（單層油盤才會顯示）</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <p style="font-weight:500;color:var(--text);margin-bottom:12px;">結束滅火訓練</p>
+              <p style="margin-bottom:12px;">滅火訓練會在以下情形中結束：</p>
+              <div class="feature-list">
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">①</span><strong>完成滅火</strong></div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">②</span><strong>用盡滅火器藥劑</strong></div>
+                  <div class="feature-desc">在未完成滅火前用盡滅火器藥劑。</div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">③</span><strong>放開滅火器握把</strong></div>
+                  <div class="feature-desc">在未完成滅火前，在距離火源太近的情況下放開滅火器握把。</div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">④</span><strong>超過限制時間</strong></div>
+                  <div class="feature-desc">在未完成滅火前超過限制時間（25 秒）。</div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">⑤</span><strong>按下強制結束按鈕</strong></div>
+                  <div class="feature-desc">後端操控桿握把上的按鈕。</div>
+                  <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/gameover_btn.png" alt="強制結束按鈕" style="width:100%;border-radius:8px;margin-top:10px;">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">5</div>
+            <div class="step-body">
+              <p style="font-weight:500;color:var(--text);margin-bottom:12px;">滅火訓練結果</p>
+              <p style="margin-bottom:12px;">滅火訓練結束後會根據使用者的操作進行評價，所有評價如下：</p>
+              <div class="feature-list">
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">①</span><strong>金牌的高手　成功</strong></div>
+                  <div class="feature-desc">成功：滅火完成，沒有發生錯誤操作並在最快時間內完成。</div>
+                  <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/gl_prize.png" alt="圖片預留位置 — 金牌的高手 評價畫面" style="width:100%;border-radius:8px;margin-top:8px;">
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">②</span><strong>銀牌的高手　成功</strong></div>
+                  <div class="feature-desc">成功：滅火完成，沒有發生錯誤操作並在中等時間內完成。</div>
+                  <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/sl_prize.png" alt="圖片預留位置 — 銀牌的高手 評價畫面" style="width:100%;border-radius:8px;margin-top:8px;">
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">③</span><strong>銅牌的高手　成功</strong></div>
+                  <div class="feature-desc">成功：滅火完成，沒有發生錯誤操作並在稍慢時間完成。</div>
+                  <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/br_prize.png" alt="圖片預留位置 — 銅牌的高手 評價畫面" style="width:100%;border-radius:8px;margin-top:8px;">
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">④</span><strong>70分的僥倖成功</strong></div>
+                  <div class="feature-desc">成功：滅火完成，但有發生錯誤操作。</div>
+                  <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/70_success.png" alt="圖片預留位置 — 70分 評價畫面" style="width:100%;border-radius:8px;margin-top:8px;">
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">⑤</span><strong>60分的僥倖成功</strong></div>
+                  <div class="feature-desc">成功：滅火完成，但有發生複數錯誤操作。</div>
+                  <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/60_success.png" alt="圖片預留位置 — 60分 評價畫面" style="width:100%;border-radius:8px;margin-top:8px;">
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">⑥</span><strong>失敗</strong></div>
+                  <div class="feature-desc">滅火失敗。</div>
+                  <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/failed.png" alt="圖片預留位置 — 失敗 評價畫面" style="width:100%;border-radius:8px;margin-top:8px;">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">6</div>
+            <div class="step-body">
+              <p style="font-weight:500;color:var(--text);margin-bottom:12px;">操作評價</p>
+              <p style="margin-bottom:12px;">訓練結束後會顯示詳細評價畫面，操作不合格處會以<strong style="color:#ef4444;">紅字</strong>呈現。根據不同場景部分評價的項目可能不會顯示。</p>
+              <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/results_v2.png" alt="操作評價畫面" style="width:100%;border-radius:8px;margin-bottom:12px;">
+              <div class="feature-list" style="margin-top:12px;">
+                <div class="feature-item">
+                  <div class="feature-label"><img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/x_btn.png" alt="x_btn.png" style="height:1.4em;vertical-align:middle;margin-right:6px;"><strong>換下一位使用者並將記錄上傳</strong></div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/y_btn.png" alt="y_btn.png" style="height:1.4em;vertical-align:middle;margin-right:6px;"><strong>同一位使用者重試</strong></div>
+                </div>
+              </div>
+              <p style="margin-top:12px;font-size:13.5px;color:var(--text-muted);">按下其中之一後會回到準備畫面（步驟 2）。</p>
+              <div class="feature-list" style="margin-top:12px;">
+                <div class="feature-item">
+                  <div class="feature-label"><img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/function_btn.png" alt="功能按鈕" style="height:1.4em;vertical-align:middle;margin-right:6px;"><strong>看折線圖</strong><span class="new-badge">新功能</span></div>
+                  <div class="feature-desc">切換到噴灑過程的折線圖，再按一次回到評價畫面。</div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/a_btn.png" alt="A按鈕" style="height:1.4em;vertical-align:middle;margin-right:6px;"><strong>看操作重播</strong><span class="new-badge">新功能</span></div>
+                  <div class="feature-desc">以第三人稱重播剛才的操作。</div>
+                </div>
+              </div>
+              <p style="margin-top:8px;font-size:13.5px;color:var(--text-muted);"><a href="#charts-replay" style="color:var(--accent);text-decoration:none;">→ 詳細請參閱折線圖與重播</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="subsection" id="full-mode">
+        <div class="subsection-title">完整模式操作流程</div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <p style="font-weight:500;color:var(--text);margin-bottom:10px;">完整模式選單</p>
+              <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/full_menu.png" alt="完整模式選單" style="width:100%;border-radius:8px;margin-bottom:12px;">
+              <p>進入完整模式後可選擇所有場景，使用前端控制桿對準選項 2 秒即可選擇。</p>
+              <p style="margin-top:10px;">按下 <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/function_btn.png" alt="function_btn.png" style="height:1.4em;vertical-align:middle;margin:0 4px;"><strong>可返回主選單</strong>。</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <p style="font-weight:500;color:var(--text);margin-bottom:10px;">完整模式準備畫面</p>
+              <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/full_standby.png" alt="完整模式準備畫面" style="width:100%;border-radius:8px;margin-bottom:12px;">
+              <p style="margin-top:10px;">可使用搖桿上顯示的按鈕去操作各選項。</p>
+              <div class="feature-list" style="margin-top:12px;">
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">①</span><strong>測驗者資料</strong></div>
+                  <div class="feature-desc">為隨機 5 碼的英數，使用前端操控桿的線對準 ID 並按下該操控桿的 <strong>Trigger 按鈕</strong>可進行編輯。</div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">②</span><strong>剩餘次數</strong></div>
+                  <div class="feature-desc">軟體序號內可使用滅火體驗的剩餘次數。</div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">③</span><img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/x_btn.png" alt="X按鈕" style="height:1.4em;vertical-align:middle;margin-right:6px;"><strong>切換有效滅火位置顯示</strong></div>
+                  <div class="feature-desc">切換是否顯示油盤的有效滅火位置。<span style="color:var(--text-dim);font-size:12px;">（單層油盤才會顯示此選項）</span></div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">④</span><img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/a_btn.png" alt="A按鈕" style="height:1.4em;vertical-align:middle;margin-right:6px;"><strong>切換撲滅油盤難度</strong></div>
+                  <div class="feature-desc">切換撲滅油盤難度。<span style="color:var(--text-dim);font-size:12px;">（單層油盤才會顯示此選項）</span></div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">⑤</span><img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/b_btn.png" alt="b_btn.png" style="height:1.4em;vertical-align:middle;margin-right:6px;"><strong>統計模式設定</strong></div>
+                  <div class="feature-desc"><a href="#stats-mode" style="color:var(--accent);text-decoration:none;font-size:13px;">→ 詳細請參閱統計模式</a></div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">⑥</span><span style="font-size:11px;color:var(--text-dim);margin-right:4px;">長按</span><img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/y_btn.png" alt="y_btn.png" style="height:1.4em;vertical-align:middle;margin-right:6px;"><strong>返回場景選單</strong></div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">⑦</span><img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/function_btn.png" alt="function_btn.png" style="height:1.4em;vertical-align:middle;margin-right:6px;"><strong>開始滅火訓練</strong></div>
+                  <div class="feature-desc"><span style="color:var(--text-dim);font-size:12px;">（完整模式的單層油盤以外皆顯示此選項）</span></div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">⑧</span><strong>統計模式人數顯示</strong></div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">⑨</span><span style="font-size:11px;color:var(--text-dim);margin-right:4px;">長按 3 秒</span><img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/a_btn.png" alt="A按鈕" style="height:1.4em;vertical-align:middle;margin-right:6px;"><strong>重新配對插銷感應器</strong><span class="new-badge">新功能</span></div>
+                  <div class="feature-desc">只在有使用插銷感應器時需要。請見 <a href="#pin-sensor" style="color:var(--accent);text-decoration:none;font-size:13px;">插銷感應器</a>。</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <p style="font-weight:500;color:var(--text);margin-bottom:10px;">開始滅火訓練</p>
+              <p style="margin-bottom:12px;">完整模式在進行滅火前需要選擇滅火器，使用前端控制桿對準選項 2 秒即可選擇。<span style="color:var(--text-dim);font-size:12px;">（部分場景選擇到錯誤的滅火器會直接判定失敗）</span></p>
+              <div class="scene-table-wrap">
+                <div class="scene-table-header" onclick="toggleScene(this)">
+                  <span>各場景所使用對應滅火器</span>
+                  <span class="scene-arrow">▶</span>
+                </div>
+                <div class="scene-table-body" style="display:none;">
+                  <table class="spec-table" style="margin:0;">
+                    <tr><td>1. 單層油盤場景</td><td>所有滅火器皆可</td></tr>
+                    <tr><td>2. 雙層油盤場景</td><td>所有滅火器皆可</td></tr>
+                    <tr><td>3. 障礙物油盤 1 場景</td><td>所有滅火器皆可</td></tr>
+                    <tr><td>4. 障礙物油盤 2 場景</td><td>所有滅火器皆可</td></tr>
+                    <tr><td>5. 水泥牆前油盤場景</td><td>所有滅火器皆可</td></tr>
+                    <tr><td>6. 廚房油鍋場景</td><td style="color:var(--yellow);">僅可使用住宅用滅火器</td></tr>
+                    <tr><td>7. 廚房瓦斯桶場景</td><td style="color:var(--yellow);">（需先選擇關閉瓦斯）不可用二氧化碳滅火器</td></tr>
+                    <tr><td>8. 客廳延長線場景</td><td>所有滅火器皆可</td></tr>
+                    <tr><td>9. 客廳電器場景</td><td>所有滅火器皆可</td></tr>
+                    <tr><td>10. 戶外機車場景</td><td style="color:var(--yellow);">不可用二氧化碳滅火器</td></tr>
+                    <tr><td>11. 戶外紙箱場景</td><td style="color:var(--yellow);">不可用二氧化碳滅火器</td></tr>
+                    <tr><td>12. B 類油桶場景</td><td>所有滅火器皆可</td></tr>
+                    <tr><td>13. 工廠加熱設備場景</td><td style="color:var(--yellow);">不可用二氧化碳滅火器</td></tr>
+                    <tr><td>14. 工廠馬達風管場景</td><td style="color:var(--yellow);">不可用二氧化碳滅火器</td></tr>
+                    <tr><td>15. 工廠機台內部場景</td><td style="color:var(--yellow);">不可用二氧化碳滅火器</td></tr>
+                  </table>
+                </div>
+              </div>
+              <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/choose_fe_v2.png" alt="選擇滅火器" style="width:100%;border-radius:8px;margin-bottom:16px;">
+              <p style="margin-bottom:12px;">有連接插銷感應器時，選好滅火器後請<strong>先拔起插銷</strong>再試噴。<span class="new-badge">新功能</span></p>
+              <p style="margin-bottom:12px;">選擇完滅火器後即可開始操作滅火器進行滅火，滅火途中可以看到畫面會顯示一些操作資訊。</p>
+              <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/game_info.png" alt="開始滅火訓練畫面" style="width:100%;border-radius:8px;margin-bottom:12px;">
+              <div class="feature-list" style="margin-top:12px;">
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">①</span><strong>距離</strong></div>
+                  <div class="feature-desc">操作者跟火源的距離。</div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">②</span><strong>角度</strong></div>
+                  <div class="feature-desc">操作者握持滅火器噴嘴的角度。</div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">③</span><strong>時間</strong></div>
+                  <div class="feature-desc">開始滅火訓練後經過的時間。</div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">④</span><strong>剩餘劑量</strong></div>
+                  <div class="feature-desc">滅火器剩餘的劑量。</div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">⑤</span><strong>提示文字</strong></div>
+                  <div class="feature-desc">提示操作者現在需要進行的操作。</div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">⑥</span><strong>難度表示</strong></div>
+                  <div class="feature-desc"><span style="color:var(--text-dim);font-size:12px;">（單層油盤才會顯示）</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <p style="font-weight:500;color:var(--text);margin-bottom:12px;">結束滅火訓練</p>
+              <p style="margin-bottom:12px;">滅火訓練會在以下情形中結束：</p>
+              <div class="feature-list">
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">①</span><strong>完成滅火</strong></div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">②</span><strong>用盡滅火器藥劑</strong></div>
+                  <div class="feature-desc">在未完成滅火前用盡滅火器藥劑。</div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">③</span><strong>放開滅火器握把</strong></div>
+                  <div class="feature-desc">在未完成滅火前，在距離火源太近的情況下放開滅火器握把。</div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">④</span><strong>超過限制時間</strong></div>
+                  <div class="feature-desc">在未完成滅火前超過限制時間（25 秒）。</div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">⑤</span><strong>按下強制結束按鈕</strong></div>
+                  <div class="feature-desc">後端操控桿握把上的按鈕。</div>
+                  <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/gameover_btn.png" alt="強制結束按鈕" style="width:100%;border-radius:8px;margin-top:10px;">
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">⑥</span><strong>選擇錯誤選項</strong></div>
+                  <div class="feature-desc">在部分場景選擇到錯誤的選項或滅火器。</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">5</div>
+            <div class="step-body">
+              <p style="font-weight:500;color:var(--text);margin-bottom:12px;">滅火訓練結果</p>
+              <p style="margin-bottom:12px;">滅火訓練結束後會根據使用者的操作進行評價，所有評價如下：</p>
+              <div class="feature-list">
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">①</span><strong>金牌的高手　成功</strong></div>
+                  <div class="feature-desc">成功：滅火完成，沒有發生錯誤操作並在最快時間內完成。</div>
+                  <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/gl_prize.png" alt="圖片預留位置 — 金牌的高手 評價畫面" style="width:100%;border-radius:8px;margin-top:8px;">
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">②</span><strong>銀牌的高手　成功</strong></div>
+                  <div class="feature-desc">成功：滅火完成，沒有發生錯誤操作並在中等時間內完成。</div>
+                  <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/sl_prize.png" alt="圖片預留位置 — 銀牌的高手 評價畫面" style="width:100%;border-radius:8px;margin-top:8px;">
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">③</span><strong>銅牌的高手　成功</strong></div>
+                  <div class="feature-desc">成功：滅火完成，沒有發生錯誤操作並在稍慢時間完成。</div>
+                  <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/br_prize.png" alt="圖片預留位置 — 銅牌的高手 評價畫面" style="width:100%;border-radius:8px;margin-top:8px;">
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">④</span><strong>70分的僥倖成功</strong></div>
+                  <div class="feature-desc">成功：滅火完成，但有發生錯誤操作。</div>
+                  <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/70_success.png" alt="圖片預留位置 — 70分 評價畫面" style="width:100%;border-radius:8px;margin-top:8px;">
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">⑤</span><strong>60分的僥倖成功</strong></div>
+                  <div class="feature-desc">成功：滅火完成，但有發生複數錯誤操作。</div>
+                  <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/60_success.png" alt="圖片預留位置 — 60分 評價畫面" style="width:100%;border-radius:8px;margin-top:8px;">
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><span style="color:var(--accent);font-size:18px;margin-right:8px;">⑥</span><strong>失敗</strong></div>
+                  <div class="feature-desc">滅火失敗。</div>
+                  <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/failed.png" alt="圖片預留位置 — 失敗 評價畫面" style="width:100%;border-radius:8px;margin-top:8px;">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">6</div>
+            <div class="step-body">
+              <p style="font-weight:500;color:var(--text);margin-bottom:12px;">操作評價</p>
+              <p style="margin-bottom:12px;">訓練結束後會顯示詳細評價畫面，操作不合格處會以<strong style="color:#ef4444;">紅字</strong>呈現。根據不同場景部分評價的項目可能不會顯示。</p>
+              <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/results_v2.png" alt="操作評價畫面" style="width:100%;border-radius:8px;margin-bottom:12px;">
+              <div class="feature-list" style="margin-top:12px;">
+                <div class="feature-item">
+                  <div class="feature-label"><img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/x_btn.png" alt="x_btn.png" style="height:1.4em;vertical-align:middle;margin-right:6px;"><strong>換下一位使用者並將記錄上傳</strong></div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/y_btn.png" alt="y_btn.png" style="height:1.4em;vertical-align:middle;margin-right:6px;"><strong>同一位使用者重試</strong></div>
+                </div>
+              </div>
+              <p style="margin-top:12px;font-size:13.5px;color:var(--text-muted);">按下其中之一後會回到準備畫面（步驟 2）。</p>
+              <div class="feature-list" style="margin-top:12px;">
+                <div class="feature-item">
+                  <div class="feature-label"><img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/function_btn.png" alt="功能按鈕" style="height:1.4em;vertical-align:middle;margin-right:6px;"><strong>看折線圖</strong><span class="new-badge">新功能</span></div>
+                  <div class="feature-desc">切換到噴灑過程的折線圖，再按一次回到評價畫面。</div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/a_btn.png" alt="A按鈕" style="height:1.4em;vertical-align:middle;margin-right:6px;"><strong>看操作重播</strong><span class="new-badge">新功能</span></div>
+                  <div class="feature-desc">以第三人稱重播剛才的操作。</div>
+                </div>
+              </div>
+              <p style="margin-top:8px;font-size:13.5px;color:var(--text-muted);"><a href="#charts-replay" style="color:var(--accent);text-decoration:none;">→ 詳細請參閱折線圖與重播</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 統計模式 -->
+      <div class="subsection" id="stats-mode">
+        <div class="subsection-title">統計模式</div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <p style="font-weight:500;color:var(--text);margin-bottom:10px;">設定統計模式</p>
+              <p style="margin-bottom:12px;">
+                在準備畫面按下 <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/b_btn.png" alt="B按鈕" style="height:1.4em;vertical-align:middle;margin:0 4px;"> 可進入統計模式的設定，設定人數不可小於或等於 0。
+              </p>
+              <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/count_menu.png" alt="統計模式設定畫面" style="width:100%;border-radius:8px;margin-bottom:12px;">
+              <div class="feature-list" style="margin-top:12px;">
+                <div class="feature-item">
+                  <div class="feature-label"><img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/y_btn.png" alt="Y按鈕" style="height:1.4em;vertical-align:middle;margin-right:6px;"><strong>增加人數</strong></div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/x_btn.png" alt="X按鈕" style="height:1.4em;vertical-align:middle;margin-right:6px;"><strong>減少人數</strong></div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/a_btn.png" alt="A按鈕" style="height:1.4em;vertical-align:middle;margin-right:6px;"><strong>不設定並返回準備選單</strong></div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-label"><img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/b_btn.png" alt="B按鈕" style="height:1.4em;vertical-align:middle;margin-right:6px;"><strong>完成設定並返回準備選單</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <p style="font-weight:500;color:var(--text);margin-bottom:10px;">在統計模式中</p>
+              <p style="margin-bottom:12px;">完成設定後準備畫面的上方會出現<strong>統計模式</strong>及<strong>人數</strong>的字樣，設定的人數要在訓練結束的結算畫面選擇 <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/x_btn.png" alt="X按鈕" style="height:1.4em;vertical-align:middle;margin:0 4px;"><strong>換下一位使用者</strong>才會增加。</p>
+              <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/count_mode.png" alt="統計模式準備畫面" style="width:100%;border-radius:8px;margin-bottom:12px;">
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <p style="font-weight:500;color:var(--text);margin-bottom:10px;">結束統計模式</p>
+              <p style="margin-bottom:12px;">設定的人數的最後一位在訓練結束的結算畫面選擇 <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/x_btn.png" alt="X按鈕" style="height:1.4em;vertical-align:middle;margin:0 4px;"><strong>換下一位使用者</strong>時會出現前面使用者統計結果的表格。</p>
+              <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/count_result.png" alt="統計結果表格畫面" style="width:100%;border-radius:8px;margin-bottom:12px;">
+              <div class="feature-list" style="margin-top:12px;">
+                <div class="feature-item">
+                  <div class="feature-label"><img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/y_btn.png" alt="Y按鈕" style="height:1.4em;vertical-align:middle;margin-right:6px;"><strong>返回準備選單</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    
+      <div class="subsection" id="charts-replay">
+        <div class="subsection-title">折線圖與重播<span class="new-badge">新功能</span></div>
+        <div class="card">
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:12px;">在評價畫面按 <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/function_btn.png" alt="功能按鈕" style="height:1.4em;vertical-align:middle;margin:0 4px;"> 可切換到<strong>噴灑過程折線圖</strong>，再按一次回到評價畫面。在兩個畫面都可以照原本方式按 <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/x_btn.png" alt="X按鈕" style="height:1.4em;vertical-align:middle;margin:0 4px;"> 換下一位、<img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/y_btn.png" alt="Y按鈕" style="height:1.4em;vertical-align:middle;margin:0 4px;"> 重試。</p>
+<img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/charts_page.png" alt="噴灑過程折線圖" style="width:100%;border-radius:8px;margin-bottom:12px;">
+          <div class="feature-list">
+            <div class="feature-item">
+              <div class="feature-label"><strong>上方摘要</strong></div>
+              <div class="feature-desc">總噴灑時間、藥劑使用、平均距離、平均掃射頻率、平均掃射幅度、平均抬手角度。</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-label"><strong>四張折線圖</strong></div>
+              <div class="feature-desc">與火源距離、藥劑剩餘量、左右掃射頻率、抬手角度隨時間的變化；灰色虛線是同一時間與火源的距離（右軸）。</div>
+            </div>
+          </div>
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:12px;"><br>在評價畫面或折線圖畫面按 <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/a_btn.png" alt="A按鈕" style="height:1.4em;vertical-align:middle;margin:0 4px;"> 可觀看<strong>操作重播</strong>：以第三人稱看虛擬人拿著滅火器重現剛才的操作。</p>
+<img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/replay.png" alt="操作重播" style="width:100%;border-radius:8px;margin-bottom:12px;">
+          <div class="feature-list">
+            <div class="feature-item">
+              <div class="feature-label"><strong>Trigger</strong></div>
+              <div class="feature-desc">暫停／播放</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-label"><img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/b_btn.png" alt="B按鈕" style="height:1.4em;vertical-align:middle;margin-right:6px;"><strong>重頭播放</strong></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-label"><img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/x_btn.png" alt="X按鈕" style="height:1.4em;vertical-align:middle;margin-right:6px;"><strong>切換速度</strong></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-label"><img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/stickmove_btn.png" alt="搖桿推動" style="height:1.4em;vertical-align:middle;margin-right:6px;"><strong>前端搖桿</strong></div>
+              <div class="feature-desc">左右推：換觀看角度；上下推：調整遠近。</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-label"><img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/a_btn.png" alt="A按鈕" style="height:1.4em;vertical-align:middle;margin-right:6px;"><strong>回結算頁</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection" id="pin-sensor">
+        <div class="subsection-title">插銷感應器（選配）<span class="new-badge">新功能</span></div>
+        <div class="card">
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:12px;">插銷感應器是另購的外接設備（裝在滅火器插銷處，以藍芽連線），用來確認受訓者有<strong>先拔插銷再噴射</strong>。沒有連接感應器時，所有操作都和原本一樣。</p>
+          <div class="feature-list">
+            <div class="feature-item">
+              <div class="feature-label"><strong>狀態顯示</strong></div>
+              <div class="feature-desc">主畫面版本資訊下方會顯示「插銷感應器：」及目前狀態；視野右下角另有小圖示：<br><span style="display:inline-block;width:.8em;height:.8em;border-radius:50%;background:#33BF59;vertical-align:middle;margin-right:6px;"></span>已連線、插銷在　<span style="display:inline-block;width:.8em;height:.8em;border-radius:50%;background:#FF9919;vertical-align:middle;margin-right:6px;"></span>插銷已拔起　<span style="display:inline-block;width:.8em;height:.8em;border-radius:50%;background:#3380F2;vertical-align:middle;margin-right:6px;"></span>搜尋／連線中（閃爍）　<span style="display:inline-block;width:.8em;height:.8em;border-radius:50%;background:#8C8C94;vertical-align:middle;margin-right:6px;"></span>未連線<img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/pin_icons.png" alt="插銷感應器圖示" style="width:100%;border-radius:8px;margin-top:10px;"></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-label"><strong>簡易模式</strong></div>
+              <div class="feature-desc">單層油盤的「試噴開始體驗」會變成「<strong>拔起插銷開始體驗</strong>」：拔起插銷即開始訓練。<img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/pin_prep_start.png" alt="拔起插銷開始體驗" style="width:100%;border-radius:8px;margin-top:10px;"></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-label"><strong>完整模式</strong></div>
+              <div class="feature-desc">選好滅火器後，<strong>先拔起插銷</strong>再試噴。</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-label"><strong>沒拔插銷就壓握把</strong></div>
+              <div class="feature-desc">有連接感應器時，插銷沒拔起就壓握把不會噴出藥劑。</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-label"><strong>插回插銷</strong></div>
+              <div class="feature-desc">回到準備畫面時若插銷仍是拔起的，畫面會提示「請把插銷插回滅火器」，請插回後再讓下一位開始。</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-label"><strong>評價項目</strong></div>
+              <div class="feature-desc">評價畫面會多出「先拔插銷再噴射」及「拔插銷時間」兩項。</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-label"><img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/a_btn.png" alt="A按鈕" style="height:1.4em;vertical-align:middle;margin-right:6px;"><strong>長按 3 秒重新配對</strong></div>
+              <div class="feature-desc">每台頭盔會記住第一次連上的感應器，不會搶到別台的感應器。要換一個感應器時，在主畫面或準備畫面長按 A 3 秒，並讓要用的感應器靠近頭盔。</div>
+            </div>
+          </div>
+<img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/pin_reminder.png" alt="插銷感應器提示畫面" style="width:100%;border-radius:8px;margin-bottom:12px;">
+        </div>
+      </div>
+
+      <div class="subsection" id="language">
+        <div class="subsection-title">語言設定<span class="new-badge">新功能</span></div>
+        <div class="card">
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:12px;">在主畫面按 <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/b_btn.png" alt="B按鈕" style="height:1.4em;vertical-align:middle;margin:0 4px;">（或對準「語言設定」按鈕 2 秒）進入語言設定頁。用 <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/x_btn.png" alt="X按鈕" style="height:1.4em;vertical-align:middle;margin:0 4px;"> <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/y_btn.png" alt="Y按鈕" style="height:1.4em;vertical-align:middle;margin:0 4px;"> 切換語言，按 <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/function_btn.png" alt="功能按鈕" style="height:1.4em;vertical-align:middle;margin:0 4px;"> 確認並返回主畫面。可選擇<strong>繁體中文</strong>、<strong>简体中文</strong>、<strong>English</strong>，設定會自動保存。</p>
+<img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/language_page.png" alt="語言設定頁" style="width:100%;border-radius:8px;margin-bottom:12px;">
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:12px;"><span style="font-size:12.5px;color:var(--text-dim);">語言設定只改變畫面上的文字；上傳到伺服器的紀錄內容不受影響。</span></p>
+        </div>
+      </div>
+
+      <div class="subsection" id="help-guide">
+        <div class="subsection-title">操作說明頁<span class="new-badge">新功能</span></div>
+        <div class="card">
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:12px;">在主畫面按下前端操控桿的搖桿 <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/stick_btn.png" alt="搖桿按下" style="height:1.4em;vertical-align:middle;margin:0 4px;">（往下壓），或對準「操作說明」按鈕 2 秒，即可在頭盔內開啟操作說明。用 <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/x_btn.png" alt="X按鈕" style="height:1.4em;vertical-align:middle;margin:0 4px;"> 上一頁、<img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/y_btn.png" alt="Y按鈕" style="height:1.4em;vertical-align:middle;margin:0 4px;"> 下一頁、<img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/function_btn.png" alt="功能按鈕" style="height:1.4em;vertical-align:middle;margin:0 4px;"> 返回主畫面。內容會跟著語言設定切換。</p>
+<img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/help_page.png" alt="操作說明頁" style="width:100%;border-radius:8px;margin-bottom:12px;">
+          <div class="feature-list">
+            <div class="feature-item">
+              <div class="feature-label"><strong>1 設備與準備</strong></div>
+              <div class="feature-desc">操控桿的按鈕、噴射方式、插銷感應器圖示、地面校正、重新對正。</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-label"><strong>2 模式流程</strong></div>
+              <div class="feature-desc">簡易模式及完整模式的流程。</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-label"><strong>3 滅火要領</strong></div>
+              <div class="feature-desc">拉、瞄、壓、掃。</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-label"><strong>4 評價與重播</strong></div>
+              <div class="feature-desc">評價畫面、折線圖及重播的操作。</div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-label"><strong>5 教官設定</strong></div>
+              <div class="feature-desc">語言、序號、版本切換、統計模式、重新配對、強制結束。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section><!-- /section 4 -->
+
+    <!-- ── SECTION 5 疑難排解 ── -->
+    <section class="section" id="troubleshoot">
+      <div class="section-header">
+        <div class="section-num">05</div>
+        <div class="section-title">疑難排解</div>
+      </div>
+
+      <div class="subsection" id="no-cast">
+        <div class="subsection-title">無法投影</div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <p>請確保您登入的帳號與瀏覽器上的帳號相同。您可以前往 <a href="https://www.oculus.com/casting" target="_blank" style="color:var(--accent);text-decoration:none;">oculus.com/casting</a> 登入。</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <p>確保頭戴式裝置與您要投放內容的裝置已連線至<strong>相同的 Wi-Fi 網路</strong>，網路連線請參照 <a href="#wifi" style="color:var(--accent);text-decoration:none;">系統操作 → 網路連線</a>。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection" id="controller-lost">
+        <div class="subsection-title">操控桿消失／定位錯誤</div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <p>當虛擬操控桿消失或位置與虛擬畫面中的位置不符時，請將<strong>操控桿高舉至頭戴裝置前</strong>，頭戴裝置將會自動重新捕捉操控桿位置。</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <p>更換操控桿的<strong>電池</strong>。</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <p>如果反覆嘗試上述方式，依然無法正確定位，可能是<strong>操作環境光源不足</strong>，建議更換操作環境後嘗試。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection" id="server-loading">
+        <div class="subsection-title">卡在伺服器啟動中</div>
+        <div class="card">
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.9;">
+            程式伺服器若一陣子無人使用會進入<strong>休眠</strong>，因此打開 APP 時會出現「<strong>伺服器啟動中</strong>」的字樣。當從休眠啟動會須要等待 <strong>2–30 秒</strong>，為正常現象。
+          </p>
+        </div>
+      </div>
+
+      <div class="subsection" id="angle-error">
+        <div class="subsection-title">滅火器噴嘴的角度異常</div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <p>可能是操控桿定位錯誤，請參照 <a href="#controller-lost" style="color:var(--accent);text-decoration:none;">疑難排解 → 操控桿消失／定位錯誤</a>。</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <p>請在主畫面檢查是否調整到錯誤的 Quest 版本，請參照 <a href="#features" style="color:var(--accent);text-decoration:none;">滅火訓練程式操作 → 功能介紹 → 版本切換</a>。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection" id="no-unknown-source">
+        <div class="subsection-title">資料庫的功能表中找不到不明來源選項</div>
+        <div class="card">
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.9;">
+            請檢查並重新開啟設備的<strong>開發人員模式</strong>，請參照 <a href="#dev-mode" style="color:var(--accent);text-decoration:none;">系統操作 → 開發人員模式</a>。
+          </p>
+        </div>
+      </div>
+
+    
+      <div class="subsection" id="floor-wrong">
+        <div class="subsection-title">地面高度不對<span class="new-badge">新功能</span></div>
+        <div class="card">
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.9;">畫面中的地面太高或太低（例如油盤浮在空中或陷入地面）時，請進行地面校正，請參照 <a href="#floor" style="color:var(--accent);text-decoration:none;">系統操作 → 地面校正</a>。</p>
+        </div>
+      </div>
+
+      <div class="subsection" id="pin-trouble">
+        <div class="subsection-title">插銷感應器連不上<span class="new-badge">新功能</span></div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-body"><p>確認感應器有電，且在頭盔附近。</p></div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-body"><p>若主畫面顯示「找不到」之前配對的感應器，或換了一個新的感應器，請在主畫面長按 <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/a_btn.png" alt="A按鈕" style="height:1.4em;vertical-align:middle;margin:0 4px;"> 3 秒重新配對，並讓要用的感應器靠近頭盔。</p></div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-body"><p>連不上時仍可照原本方式（不使用插銷感應器）進行訓練。</p></div></div>
+        </div>
+      </div>
+    </section><!-- /section 5 -->
+
+    <!-- ── SECTION 6 滅火訓練軟體更新 ── -->
+    <section class="section" id="update">
+      <div class="section-header">
+        <div class="section-num">06</div>
+        <div class="section-title">滅火訓練軟體更新</div>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <p style="margin-bottom:12px;">下載並安裝 <strong>SideQuest Desktop App</strong>。</p>
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:10px 16px;">
+              <div style="font-size:11px;color:var(--text-dim);margin-bottom:4px;letter-spacing:.08em;">下載地址</div>
+              <a href="https://sidequestvr.com/setup-howto" target="_blank" style="font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--blue);text-decoration:none;word-break:break-all;">https://sidequestvr.com/setup-howto</a>
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <p>準備符合 <strong>USB 傳輸功能</strong>的線材（最好是 <strong>USB 3.0</strong> 以上），連結裝置（<strong>Type-C</strong>）及電腦。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <p>請戴上設備、拿起控制器，此時畫面中會出現「<strong>允許執行 USB 偵錯？</strong>」，請按下：「<strong>一律允許從此部電腦</strong>」。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <p style="margin-bottom:12px;">按下畫面中的<strong>安裝鈕</strong>並選擇下載到電腦的軟體（<strong>apk</strong>）進行安裝。</p>
+            <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/sideqquest_install.png" alt="SideQuest 安裝畫面" style="width:100%;border-radius:8px;margin-top:0;">
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <p style="margin-bottom:12px;">安裝後，可在 <strong>SideQuest</strong> 軟體上，看到已安裝成功的畫面。</p>
+            <img src="https://raw.githubusercontent.com/Rappy13/Fire_Away_XR_Manual/main/site_img/sideqquest_install_ok.png" alt="SideQuest 安裝成功畫面" style="width:100%;border-radius:8px;margin-top:0;">
+          </div>
+        </div>
+      </div>
+    </section><!-- /section 6 -->
+
+  </main>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" id="lightbox-close">✕</button>
+    <img id="lightbox-img" src="" alt="">
+    <div class="lightbox-label" id="lightbox-label"></div>
+  </div>
+</div>
+
+<script>
+  // Highlight active sidebar link on scroll
+  const sections = document.querySelectorAll('[id]');
+  const links = document.querySelectorAll('.sidebar a');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`.sidebar a[href="#${e.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  sections.forEach(s => observer.observe(s));
+
+  // Scene table toggle
+  function toggleScene(header) {
+    const body = header.nextElementSibling;
+    const arrow = header.querySelector('.scene-arrow');
+    const isOpen = body.style.display !== 'none';
+    body.style.display = isOpen ? 'none' : 'block';
+    arrow.classList.toggle('open', !isOpen);
+  }
+
+  // Lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightbox-img');
+  const lbLabel = document.getElementById('lightbox-label');
+
+  function openLightbox(src, label) {
+    lbImg.src = src;
+    lbLabel.textContent = label;
+    lightbox.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    lightbox.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  // Bind part-item clicks
+  document.querySelectorAll('.part-item[data-img]').forEach(el => {
+    el.addEventListener('click', () => openLightbox(el.dataset.img, el.dataset.label));
+  });
+
+  // Close on backdrop or X button
+  lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+  document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+</script>
+</body>
+</html>
